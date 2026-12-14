@@ -1,0 +1,12 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}{{ c.full_name }}{% endblock %}
+{% block crumbs %}{{ crumbs([(home_for(user.role), 'Кабинет'), ('staff.clients', 'Клиенты')], c.full_name) }}{% endblock %}
+{% block content %}
+<h1>{{ c.full_name }}</h1>
+<section class="panel"><dl class="facts">
+  <dt>Почта</dt><dd>{{ c.email }}</dd><dt>Телефон</dt><dd>{{ c.phone or 'не указан' }}</dd>
+  <dt>Организация</dt><dd>{{ c.organization or 'частное лицо' }}</dd><dt>Кабинет создан</dt><dd>{{ c.created_at|dt(false) }}</dd>
+</dl></section>
+<section class="panel"><h2>Заявки клиента</h2>{% include "staff/_table.html" %}</section>
+{% endblock %}

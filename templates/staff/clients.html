@@ -1,0 +1,14 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, empty %}
+{% block title %}Клиенты{% endblock %}
+{% block crumbs %}{{ crumbs([(home_for(user.role), 'Кабинет')], 'Клиенты') }}{% endblock %}
+{% block content %}
+<h1>Клиенты</h1>
+<form class="filter" method="get"><label class="field"><span>Поиск</span><input type="search" name="q" value="{{ query }}" placeholder="Имя, почта или организация"></label><button class="btn">Найти</button></form>
+<section class="panel">
+{% if items %}<div class="scroll"><table>
+  <thead><tr><th>Клиент</th><th>Организация</th><th>Почта</th><th class="num">Заявок</th><th class="num">Зачислений</th></tr></thead>
+  <tbody>{% for c in items %}<tr><td><a href="{{ url_for('staff.client', cid=c.id) }}">{{ c.full_name }}</a></td><td>{{ c.organization or 'частное лицо' }}</td><td>{{ c.email }}</td><td class="num">{{ c.total }}</td><td class="num">{{ c.done or 0 }}</td></tr>{% endfor %}</tbody>
+</table></div>{% else %}{{ empty('Клиенты не найдены.') }}{% endif %}
+</section>
+{% endblock %}

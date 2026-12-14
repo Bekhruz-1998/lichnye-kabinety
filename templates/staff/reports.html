@@ -1,0 +1,27 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, stat, empty %}
+{% block title %}Отчёты{% endblock %}
+{% block crumbs %}{{ crumbs([(home_for(user.role), 'Кабинет')], 'Отчёты') }}{% endblock %}
+{% block content %}
+<div class="head"><h1>Отчёты</h1><a class="btn btn--accent" href="{{ url_for('staff.report_xlsx', **{'from': start, 'to': end}) }}">Скачать .xlsx</a></div>
+<form class="filter" method="get">
+  <label class="field"><span>С</span><input type="date" name="from" value="{{ start }}"></label>
+  <label class="field"><span>По</span><input type="date" name="to" value="{{ end }}"></label>
+  <button class="btn">Построить</button>
+</form>
+<div class="stats">
+  {{ stat(speed.n, 'заявок с ответом') }}
+  {{ stat((speed.hours or 0)|round(1), 'часов до ответа в среднем') }}
+  {{ stat((speed.in_time or 0)|round|int ~ ' %', 'ответов в срок') }}
+</div>
+<section class="panel"><h2>Заявки по статусам</h2>
+  <div class="bars">{% for s in by_status %}
+    <div class="bar"><span>{{ s.title }}</span><progress max="{{ top }}" value="{{ s.n }}">{{ s.n }}</progress><b>{{ s.n }}</b></div>{% endfor %}</div>
+</section>
+<section class="panel"><h2>Заявки по программам</h2>
+{% if by_program %}<div class="scroll"><table>
+  <thead><tr><th>Программа</th><th class="num">Заявок</th><th class="num">Человек</th><th class="num">Оплачено, ₽</th></tr></thead>
+  <tbody>{% for p in by_program %}<tr><td>{{ p.title }}</td><td class="num">{{ p.n }}</td><td class="num">{{ p.people }}</td><td class="num">{{ p.paid|money }}</td></tr>{% endfor %}</tbody>
+</table></div>{% else %}{{ empty('За этот период заявок нет.') }}{% endif %}
+</section>
+{% endblock %}

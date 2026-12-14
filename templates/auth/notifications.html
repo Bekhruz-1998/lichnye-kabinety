@@ -1,0 +1,14 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, empty %}
+{% block title %}Уведомления{% endblock %}
+{% block crumbs %}{{ crumbs([(home_for(user.role), 'Кабинет')], 'Уведомления') }}{% endblock %}
+{% block content %}
+<h1>Уведомления</h1>
+<div class="panel">
+{% for n in items %}
+<article class="line{% if not n.is_read %} line--new{% endif %}"><time>{{ n.created_at|dt }}</time>
+  {% if n.request_id %}<a href="{{ url_for('client.view_request' if user.role == 'client' else 'staff.view_request', rid=n.request_id) }}">{{ n.body }}</a>{% else %}{{ n.body }}{% endif %}
+</article>
+{% else %}{{ empty('Уведомлений нет.') }}{% endfor %}
+</div>
+{% endblock %}

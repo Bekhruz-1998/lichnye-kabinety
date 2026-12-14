@@ -1,0 +1,26 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, field %}
+{% block title %}Профиль{% endblock %}
+{% block crumbs %}{{ crumbs([(home_for(user.role), 'Кабинет')], 'Профиль') }}{% endblock %}
+{% block content %}
+<h1>Профиль</h1>
+<div class="two">
+  <form method="post" class="form panel">
+    <h2>Данные</h2>
+    <input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="form" value="data">
+    {{ field('full_name', 'Фамилия, имя, отчество', user.full_name) }}
+    {{ field('phone', 'Телефон', user.phone, 'tel', false) }}
+    {% if user.role == 'client' %}{{ field('organization', 'Организация', user.organization, 'text', false) }}{% endif %}
+    <p><small>Почта для входа: {{ user.email }}</small></p>
+    <button class="btn">Сохранить</button>
+  </form>
+  <form method="post" class="form panel">
+    <h2>Смена пароля</h2>
+    <input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="form" value="password">
+    {{ field('old', 'Текущий пароль', '', 'password') }}
+    {{ field('new', 'Новый пароль', '', 'password', true, 'Не короче 8 символов, буквы и цифры') }}
+    {{ field('new2', 'Новый пароль ещё раз', '', 'password') }}
+    <button class="btn">Изменить пароль</button>
+  </form>
+</div>
+{% endblock %}

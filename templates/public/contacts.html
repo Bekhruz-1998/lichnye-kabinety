@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}Контакты{% endblock %}
+{% block crumbs %}{{ crumbs([], 'Контакты') }}{% endblock %}
+{% block body %}
+<article class="text">
+  <h1>Контакты</h1>
+  <dl class="facts">
+    <dt>Адрес</dt><dd>115432, г. Москва, 2-й Кожуховский проезд, д. 12, стр. 1</dd>
+    <dt>Приём обращений</dt><dd>через форму на сайте круглосуточно, ответ в рабочие дни</dd>
+    <dt>Вопросы по заявке</dt><dd>в карточке заявки, раздел «Переписка»</dd>
+  </dl>
+  <h2>Куда обратиться</h2>
+  <ul>
+    <li>помощь с выбором программы: <a href="{{ url_for('public.feedback') }}">форма обратной связи</a>;</li>
+    <li>обучение группы: <a href="{{ url_for('public.business') }}">условия для организаций</a>;</li>
+    <li>не получается войти: <a href="{{ url_for('public.help_page') }}">справка по кабинету</a>.</li>
+  </ul>
+</article>
+{% endblock %}

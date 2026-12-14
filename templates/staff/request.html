@@ -1,0 +1,63 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, badge, chat, history, file_list, field %}
+{% block title %}Заявка № {{ q.id }}{% endblock %}
+{% block crumbs %}{{ crumbs([(home_for(user.role), 'Кабинет'), ('staff.requests', 'Заявки')], 'Заявка № ' ~ q.id) }}{% endblock %}
+{% block content %}
+<div class="head"><h1>Заявка № {{ q.id }}</h1>{{ badge(q.status_code, q.status_title) }}</div>
+<div class="two two--wide">
+  <div>
+    <section class="panel">
+      <dl class="facts">
+        <dt>Клиент</dt><dd><a href="{{ url_for('staff.client', cid=q.client_id) }}">{{ q.client }}</a></dd>
+        <dt>Связь</dt><dd>{{ q.client_email }}{% if q.client_phone %}, {{ q.client_phone }}{% endif %}</dd>
+        {% if q.organization %}<dt>Организация</dt><dd>{{ q.organization }}</dd>{% endif %}
+        <dt>Программа</dt><dd>{{ q.program }}</dd>
+        <dt>Обучающихся</dt><dd>{{ q.people }}</dd>
+        <dt>Стоимость</dt><dd>{{ amount|money }} ₽</dd>
+        <dt>Первый ответ</dt><dd>{% if q.first_reply %}{{ q.first_reply|dt }}{% else %}нужен до {{ q.due_at|dt }}{% endif %}</dd>
+        {% if q.comment %}<dt>Комментарий</dt><dd>{{ q.comment }}</dd>{% endif %}
+      </dl>
+      <p class="actions">
+        {% if q.status_code in ('contract', 'payment', 'enrolled') %}<a class="btn btn--light" href="{{ url_for('client.contract', rid=q.id) }}">Договор .docx</a>{% endif %}
+        {% if invoice %}<a class="btn btn--light" href="{{ url_for('client.invoice', rid=q.id) }}">Счёт .docx</a>{% endif %}
+      </p>
+    </section>
+    {{ chat(messages, url_for('staff.message', rid=q.id), csrf()) }}
+    <section class="panel" id="files">
+      <h2>Документы</h2>{{ file_list(files) }}
+      <form method="post" action="{{ url_for('staff.upload', rid=q.id) }}" enctype="multipart/form-data" class="form">
+        <input type="hidden" name="csrf" value="{{ csrf() }}">
+        <label class="field"><span>Файл для клиента</span><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.docx" required data-max="5242880"></label>
+        <button class="btn">Добавить</button>
+      </form>
+    </section>
+  </div>
+  <div>
+    <section class="panel">
+      <h2>Ответственный</h2>
+      <form method="post" action="{{ url_for('staff.assign', rid=q.id) }}" class="form">
+        <input type="hidden" name="csrf" value="{{ csrf() }}">
+        <label class="field"><span>Менеджер</span><select name="manager">
+          {% for m in managers %}<option value="{{ m.id }}"{% if m.id == (q.manager_id or user.id) %} selected{% endif %}>{{ m.full_name }}</option>{% endfor %}</select></label>
+        <button class="btn">{{ 'Изменить' if q.manager_id else 'Взять в работу' }}</button>
+      </form>
+    </section>
+    {% if invoice and q.status_code == 'payment' %}
+    <section class="panel"><h2>Оплата</h2>
+      {% if invoice.is_paid %}<p>Счёт {{ invoice.number }} оплачен.</p>
+      {% else %}<p>Счёт {{ invoice.number }} на {{ invoice.amount|money }} ₽ не оплачен.</p>
+      <form method="post" action="{{ url_for('staff.paid', rid=q.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn btn--accent">Подтвердить оплату</button></form>{% endif %}
+    </section>{% endif %}
+    {% if steps %}
+    <section class="panel"><h2>Сменить статус</h2>
+      <form method="post" action="{{ url_for('staff.status', rid=q.id) }}" class="form">
+        <input type="hidden" name="csrf" value="{{ csrf() }}">
+        <label class="field"><span>Новый статус</span><select name="status">{% for s in steps %}<option value="{{ s.code }}">{{ s.title }}</option>{% endfor %}</select></label>
+        {{ field('note', 'Примечание', '', 'text', false, 'Для отказа обязательно') }}
+        <button class="btn">Сохранить</button>
+      </form>
+    </section>{% endif %}
+    {{ history(history_items) }}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, empty %}
+{% block title %}Документы{% endblock %}
+{% block crumbs %}{{ crumbs([('client.dashboard', 'Личный кабинет')], 'Документы') }}{% endblock %}
+{% block content %}
+<h1>Документы</h1>
+<section class="panel"><h2>Договоры</h2>
+{% if contracts %}<div class="scroll"><table>
+  <thead><tr><th>Заявка</th><th>Программа</th><th>Статус</th><th>Файл</th></tr></thead>
+  <tbody>{% for c in contracts %}<tr><td><a href="{{ url_for('client.view_request', rid=c.id) }}">№ {{ c.id }}</a></td><td>{{ c.program }}</td><td>{{ c.status_title }}</td><td><a href="{{ url_for('client.contract', rid=c.id) }}">Скачать .docx</a></td></tr>{% endfor %}</tbody>
+</table></div>{% else %}{{ empty('Договор появится после проверки документов.') }}{% endif %}
+</section>
+<section class="panel"><h2>Загруженные файлы</h2>
+{% if files %}<div class="scroll"><table>
+  <thead><tr><th>Файл</th><th>Вид</th><th>Заявка</th><th>Дата</th></tr></thead>
+  <tbody>{% for f in files %}<tr><td><a href="{{ url_for('client.download', fid=f.id) }}">{{ f.file_name }}</a></td><td>{{ f.kind }}</td><td><a href="{{ url_for('client.view_request', rid=f.rid) }}">№ {{ f.rid }}</a></td><td>{{ f.created_at|dt(false) }}</td></tr>{% endfor %}</tbody>
+</table></div>{% else %}{{ empty('Файлы загружаются в карточке заявки.') }}{% endif %}
+</section>
+{% endblock %}

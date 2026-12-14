@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% set menus = {
+  'client': [('client.dashboard', 'Сводка'), ('client.new_request', 'Новая заявка'), ('client.requests', 'Мои заявки'),
+             ('client.documents', 'Документы'), ('client.payments', 'Счета и оплата')],
+  'manager': [('staff.dashboard', 'Сводка'), ('staff.requests', 'Заявки'), ('staff.clients', 'Клиенты'),
+              ('staff.feedback', 'Обращения'), ('staff.reports', 'Отчёты')],
+  'admin': [('admin.dashboard', 'Сводка'), ('admin.users', 'Пользователи'), ('admin.programs', 'Программы'),
+            ('admin.news', 'Новости'), ('admin.faq', 'Вопросы и ответы'), ('admin.log', 'Журнал действий'),
+            ('admin.backup', 'Резервные копии'), ('staff.requests', 'Заявки'), ('staff.clients', 'Клиенты'),
+            ('staff.feedback', 'Обращения'), ('staff.reports', 'Отчёты')]} %}
+{% block body %}
+<div class="cab">
+  <aside class="side">
+    <div class="side__who"><b>{{ user.full_name }}</b><span>{{ user.role_title }}</span></div>
+    <nav aria-label="Меню кабинета">
+      {% for end, text in menus[user.role] + [('auth.notifications', 'Уведомления'), ('auth.profile', 'Профиль')] %}
+      <a href="{{ url_for(end) }}"{% if request.endpoint == end %} aria-current="page"{% endif %}>{{ text }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <div class="cab__main">{% block content %}{% endblock %}</div>
+</div>
+{% endblock %}

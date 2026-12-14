@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site }}{% endblock %}</title>
+  <meta name="description" content="Программы дополнительного образования и личные кабинеты клиентов и сотрудников">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top__row">
+    <a class="brand" href="{{ url_for('public.index') }}">
+      <span class="brand__mark" aria-hidden="true">ДО</span>
+      <span><b>{{ site }}</b><small>{{ university }}</small></span>
+    </a>
+    <div class="top__user">
+      {% if user %}
+      <a class="bell" href="{{ url_for('auth.notifications') }}" aria-label="Уведомления, новых: {{ unread }}">
+        Уведомления{% if unread %}<i>{{ unread }}</i>{% endif %}
+      </a>
+      <a class="btn btn--light" href="{{ url_for(home_for(user.role)) }}">Мой кабинет</a>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf" value="{{ csrf() }}">
+        <button class="btn btn--ghost">Выйти</button>
+      </form>
+      {% else %}
+      <a class="btn btn--light" href="{{ url_for('auth.login') }}">Войти</a>
+      <a class="btn btn--ghost" href="{{ url_for('auth.register') }}">Регистрация</a>
+      {% endif %}
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" data-burger>☰</button>
+    </div>
+  </div>
+  <nav class="menu" data-menu aria-label="Главное меню">
+    <ul class="wrap">
+      {% for end, text in [
+        ('public.index', 'Главная'), ('public.about', 'Об институте'), ('public.programs', 'Программы'),
+        ('public.admission', 'Порядок записи'), ('public.business', 'Организациям'), ('public.news', 'Новости'),
+        ('public.faq', 'Вопросы'), ('public.documents', 'Документы'), ('public.contacts', 'Контакты'),
+        ('public.feedback', 'Обратная связь')] %}
+      <li><a href="{{ url_for(end) }}"{% if request.endpoint == end %} aria-current="page"{% endif %}>{{ text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    {% block crumbs %}<span>Главная</span>{% endblock %}
+  </nav>
+  {% for kind, text in get_flashed_messages(with_categories=true) %}
+  <div class="flash flash--{{ kind }}" role="status">{{ text }}</div>
+  {% endfor %}
+</div>
+<main id="main" class="wrap">
+  {% block body %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap foot__row">
+    <div>
+      <b>{{ site }}</b>
+      <p>Учебный проект: личные кабинеты клиентов и сотрудников для официального сайта.</p>
+      <p>Автор работы: {{ author }}</p>
+    </div>
+    <div>
+      <a href="{{ url_for('public.help_page') }}">Справка</a>
+      <a href="{{ url_for('public.privacy') }}">Обработка персональных данных</a>
+      <a href="{{ url_for('public.feedback') }}">Обратная связь</a>
+    </div>
+    <div>© {{ year }}</div>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

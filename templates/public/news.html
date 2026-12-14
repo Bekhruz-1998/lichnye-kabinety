@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs, empty %}
+{% block title %}Новости{% endblock %}
+{% block crumbs %}{{ crumbs([], 'Новости') }}{% endblock %}
+{% block body %}
+<h1>Новости</h1>
+{% for n in news %}
+<article class="panel">
+  <time>{{ n.created_at|dt(false) }}</time>
+  <h2><a href="{{ url_for('public.news_item', nid=n.id) }}">{{ n.title }}</a></h2>
+  <p>{{ n.body|truncate(180) }}</p>
+</article>
+{% else %}{{ empty('Новостей пока нет.') }}{% endfor %}
+{% endblock %}

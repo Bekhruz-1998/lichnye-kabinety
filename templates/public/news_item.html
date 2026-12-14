@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}{{ n.title }}{% endblock %}
+{% block crumbs %}{{ crumbs([('public.news', 'Новости')], n.title) }}{% endblock %}
+{% block body %}
+<article class="text">
+  <time>{{ n.created_at|dt(false) }}</time>
+  <h1>{{ n.title }}</h1>
+  {% for part in n.body.split('\n') if part %}<p>{{ part }}</p>{% endfor %}
+</article>
+{% endblock %}

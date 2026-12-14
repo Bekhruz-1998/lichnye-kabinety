@@ -1,0 +1,8 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}Мои заявки{% endblock %}
+{% block crumbs %}{{ crumbs([('client.dashboard', 'Личный кабинет')], 'Мои заявки') }}{% endblock %}
+{% block content %}
+<div class="head"><h1>Мои заявки</h1><a class="btn btn--accent" href="{{ url_for('client.new_request') }}">Новая заявка</a></div>
+<section class="panel">{% include "client/_table.html" %}</section>
+{% endblock %}

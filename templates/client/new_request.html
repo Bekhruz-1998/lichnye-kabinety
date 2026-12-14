@@ -1,0 +1,19 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, area %}
+{% block title %}Новая заявка{% endblock %}
+{% block crumbs %}{{ crumbs([('client.dashboard', 'Личный кабинет'), ('client.requests', 'Мои заявки')], 'Новая заявка') }}{% endblock %}
+{% block content %}
+<h1>Новая заявка</h1>
+<form method="post" class="form panel narrow" data-calc>
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label class="field"><span>Программа</span>
+    <select name="program" required>
+      <option value="" data-price="0">Выберите программу</option>
+      {% for p in programs %}<option value="{{ p.id }}" data-price="{{ p.price }}"{% if p.id == form.program %} selected{% endif %}>{{ p.title }} ({{ p.price|money }} ₽)</option>{% endfor %}
+    </select></label>
+  <label class="field"><span>Количество обучающихся</span><input type="number" name="people" min="1" max="100" value="{{ form.people }}" required></label>
+  {{ area('comment', 'Комментарий', form.comment, 4, false) }}
+  <p class="sum" data-sum aria-live="polite">Выберите программу, чтобы увидеть стоимость.</p>
+  <button class="btn btn--accent">Отправить заявку</button>
+</form>
+{% endblock %}

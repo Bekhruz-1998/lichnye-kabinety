@@ -1,0 +1,11 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}Пользователи{% endblock %}
+{% block crumbs %}{{ crumbs([('admin.dashboard', 'Панель администратора')], 'Пользователи') }}{% endblock %}
+{% block content %}
+<div class="head"><h1>Пользователи</h1><a class="btn btn--accent" href="{{ url_for('admin.user_form') }}">Добавить</a></div>
+<section class="panel"><div class="scroll"><table>
+  <thead><tr><th>Имя</th><th>Почта</th><th>Роль</th><th>Создан</th><th>Доступ</th></tr></thead>
+  <tbody>{% for u in items %}<tr><td><a href="{{ url_for('admin.user_form', uid=u.id) }}">{{ u.full_name }}</a></td><td>{{ u.email }}</td><td>{{ u.role_title }}</td><td>{{ u.created_at|dt(false) }}</td><td><span class="badge badge--{{ 'enrolled' if u.is_active else 'rejected' }}">{{ 'Открыт' if u.is_active else 'Закрыт' }}</span></td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

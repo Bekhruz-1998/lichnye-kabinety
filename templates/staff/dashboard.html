@@ -1,0 +1,14 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, stat %}
+{% block title %}Кабинет сотрудника{% endblock %}
+{% block crumbs %}{{ crumbs([], 'Кабинет сотрудника') }}{% endblock %}
+{% block content %}
+<h1>Кабинет сотрудника</h1>
+<div class="stats">
+  {{ stat(stats.new, 'новых заявок', url_for('staff.requests', status='new')) }}
+  {{ stat(stats.mine, 'моих в работе', url_for('staff.requests', mine=1)) }}
+  {{ stat(stats.late, 'с просроченным ответом') }}
+  {{ stat(stats.feedback, 'обращений без ответа', url_for('staff.feedback')) }}
+</div>
+<section class="panel"><h2>Ждут первого ответа</h2>{% set items = urgent %}{% include "staff/_table.html" %}</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% from "macros.html" import badge, empty %}
+{% if items %}
+<div class="scroll"><table>
+  <thead><tr><th>№</th><th>Клиент</th><th>Программа</th><th>Статус</th><th>Ответственный</th><th>Ответить до</th></tr></thead>
+  <tbody>{% for q in items %}
+  <tr><td><a href="{{ url_for('staff.view_request', rid=q.id) }}">{{ q.id }}</a></td>
+  <td><a href="{{ url_for('staff.view_request', rid=q.id) }}">{{ q.client }}</a></td><td>{{ q.program }}</td>
+  <td>{{ badge(q.status_code, q.status_title) }}</td><td>{{ q.manager or 'не назначен' }}</td>
+  <td>{% if q.first_reply or q.is_final %}ответ дан{% elif q.due_at < now %}<b class="late">{{ q.due_at|dt }}</b>{% else %}{{ q.due_at|dt }}{% endif %}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}{{ empty('Заявок нет.') }}{% endif %}

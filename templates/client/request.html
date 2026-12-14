@@ -1,0 +1,42 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, badge, chat, history, file_list %}
+{% block title %}Заявка № {{ q.id }}{% endblock %}
+{% block crumbs %}{{ crumbs([('client.dashboard', 'Личный кабинет'), ('client.requests', 'Мои заявки')], 'Заявка № ' ~ q.id) }}{% endblock %}
+{% block content %}
+<div class="head"><h1>Заявка № {{ q.id }}</h1>{{ badge(q.status_code, q.status_title) }}</div>
+<div class="two two--wide">
+  <div>
+    <section class="panel">
+      <dl class="facts">
+        <dt>Программа</dt><dd>{{ q.program }}</dd>
+        <dt>Обучающихся</dt><dd>{{ q.people }}</dd>
+        <dt>Стоимость</dt><dd>{{ amount|money }} ₽</dd>
+        <dt>Менеджер</dt><dd>{{ q.manager or 'будет назначен' }}</dd>
+        {% if not q.first_reply and not q.is_final %}<dt>Ответим до</dt><dd>{{ q.due_at|dt }}</dd>{% endif %}
+        {% if q.comment %}<dt>Комментарий</dt><dd>{{ q.comment }}</dd>{% endif %}
+      </dl>
+      <p class="actions">
+        {% if q.status_code in ('contract', 'payment', 'enrolled') %}<a class="btn" href="{{ url_for('client.contract', rid=q.id) }}">Скачать договор</a>{% endif %}
+        {% if invoice %}<a class="btn" href="{{ url_for('client.invoice', rid=q.id) }}">Скачать счёт</a>{% endif %}
+      </p>
+      {% if can_cancel %}
+      <form method="post" action="{{ url_for('client.cancel', rid=q.id) }}" data-confirm="Отменить заявку № {{ q.id }}?">
+        <input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn btn--danger">Отменить заявку</button>
+      </form>{% endif %}
+    </section>
+    {{ chat(messages, url_for('client.message', rid=q.id), csrf(), q.is_final) }}
+    <section class="panel" id="files">
+      <h2>Документы</h2>
+      {{ file_list(files) }}
+      {% if not q.is_final %}
+      <form method="post" action="{{ url_for('client.upload', rid=q.id) }}" enctype="multipart/form-data" class="form">
+        <input type="hidden" name="csrf" value="{{ csrf() }}">
+        <label class="field"><span>Вид документа</span><select name="kind">{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select></label>
+        <label class="field"><span>Файл</span><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.docx" required data-max="5242880"><small>PDF, JPG, PNG или DOCX до 5 МБ</small></label>
+        <button class="btn">Загрузить</button>
+      </form>{% endif %}
+    </section>
+  </div>
+  {{ history(history_items) }}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, field, area %}
+{% block title %}Программа{% endblock %}
+{% block crumbs %}{{ crumbs([('admin.dashboard', 'Панель администратора'), ('admin.programs', 'Программы')], 'Изменение программы' if pid else 'Новая программа') }}{% endblock %}
+{% block content %}
+<h1>{{ 'Изменение программы' if pid else 'Новая программа' }}</h1>
+<form method="post" class="form panel narrow">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  {{ field('title', 'Название', form.title) }}
+  <label class="field"><span>Направление</span><select name="category_id">{% for c in categories %}<option value="{{ c.id }}"{% if c.id == form.category_id %} selected{% endif %}>{{ c.title }}</option>{% endfor %}</select></label>
+  {{ area('summary', 'Краткое описание', form.summary, 2) }}
+  {{ area('description', 'Содержание программы', form.description, 6) }}
+  {{ field('hours', 'Академических часов', form.hours, 'number') }}
+  {{ field('price', 'Цена за человека, ₽', form.price, 'number') }}
+  {{ field('form', 'Форма обучения', form.form) }}
+  <label class="check"><input type="checkbox" name="is_active" value="1"{% if form.is_active %} checked{% endif %}> Показывать на сайте</label>
+  <button class="btn">Сохранить</button>
+</form>
+{% endblock %}

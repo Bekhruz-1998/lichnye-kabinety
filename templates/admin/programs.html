@@ -1,0 +1,11 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}Программы{% endblock %}
+{% block crumbs %}{{ crumbs([('admin.dashboard', 'Панель администратора')], 'Программы') }}{% endblock %}
+{% block content %}
+<div class="head"><h1>Программы</h1><a class="btn btn--accent" href="{{ url_for('admin.program_form') }}">Добавить</a></div>
+<section class="panel"><div class="scroll"><table>
+  <thead><tr><th>Название</th><th>Направление</th><th class="num">Часов</th><th class="num">Цена, ₽</th><th class="num">Заявок</th><th>На сайте</th></tr></thead>
+  <tbody>{% for p in items %}<tr><td><a href="{{ url_for('admin.program_form', pid=p.id) }}">{{ p.title }}</a></td><td>{{ p.category }}</td><td class="num">{{ p.hours }}</td><td class="num">{{ p.price|money }}</td><td class="num">{{ p.used }}</td><td>{{ 'да' if p.is_active else 'нет' }}</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

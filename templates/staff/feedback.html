@@ -1,0 +1,15 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, empty %}
+{% block title %}Обращения{% endblock %}
+{% block crumbs %}{{ crumbs([(home_for(user.role), 'Кабинет')], 'Обращения') }}{% endblock %}
+{% block content %}
+<h1>Обращения с сайта</h1>
+{% for f in items %}
+<article class="panel">
+  <div class="head"><h2>{{ f.topic }}</h2><span class="badge badge--{{ 'enrolled' if f.is_done else 'new' }}">{{ 'Обработано' if f.is_done else 'Новое' }}</span></div>
+  <p>{{ f.body }}</p>
+  <p><small>{{ f.name }}, {{ f.email }}, {{ f.created_at|dt }}{% if f.worker %}. Обработал: {{ f.worker }}{% endif %}</small></p>
+  {% if not f.is_done %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="id" value="{{ f.id }}"><button class="btn">Отметить обработанным</button></form>{% endif %}
+</article>
+{% else %}{{ empty('Обращений нет.') }}{% endfor %}
+{% endblock %}

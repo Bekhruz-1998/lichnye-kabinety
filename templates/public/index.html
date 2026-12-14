@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros.html" import program_card %}
+{% block body %}
+<section class="hero">
+  <div>
+    <h1>Дополнительное образование с личным кабинетом</h1>
+    <p>Выберите программу, подайте заявку онлайн и следите за каждым шагом: от ответа менеджера до зачисления.</p>
+    <p class="hero__act">
+      <a class="btn btn--accent" href="{{ url_for('public.programs') }}">Выбрать программу</a>
+      <a class="btn btn--light" href="{{ url_for('auth.register') }}">Создать кабинет</a>
+    </p>
+  </div>
+  <ol class="route">
+    <li><b>Заявка</b> Заполняется в кабинете за пару минут</li>
+    <li><b>Ответ менеджера</b> В течение одного рабочего дня</li>
+    <li><b>Документы и договор</b> Загрузка и скачивание без визита в офис</li>
+    <li><b>Оплата и зачисление</b> Статус виден в кабинете</li>
+  </ol>
+</section>
+<section>
+  <div class="head"><h2>Программы</h2><a href="{{ url_for('public.programs') }}">Все программы</a></div>
+  <div class="grid">{% for p in programs %}{{ program_card(p) }}{% endfor %}</div>
+</section>
+<section class="two">
+  <div>
+    <div class="head"><h2>Новости</h2><a href="{{ url_for('public.news') }}">Все новости</a></div>
+    {% for n in news %}
+    <article class="line"><time>{{ n.created_at|dt(false) }}</time><a href="{{ url_for('public.news_item', nid=n.id) }}">{{ n.title }}</a></article>
+    {% endfor %}
+  </div>
+  <div class="panel">
+    <h2>Обучение сотрудников</h2>
+    <p>Организация оформляет одну заявку на группу и получает договор и счёт в личном кабинете. Для групп от 5 человек действует скидка 10 %, от 10 человек 15 %.</p>
+    <a class="btn" href="{{ url_for('public.business') }}">Условия для организаций</a>
+  </div>
+</section>
+{% endblock %}

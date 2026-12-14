@@ -1,0 +1,5 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}Журнал действий{% endblock %}
+{% block crumbs %}{{ crumbs([('admin.dashboard', 'Панель администратора')], 'Журнал действий') }}{% endblock %}
+{% block content %}<h1>Журнал действий</h1><section class="panel">{% set log = items %}{% include "admin/_log.html" %}</section>{% endblock %}

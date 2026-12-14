@@ -1,0 +1,17 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, stat, empty %}
+{% block title %}Личный кабинет{% endblock %}
+{% block crumbs %}{{ crumbs([], 'Личный кабинет') }}{% endblock %}
+{% block content %}
+<div class="head"><h1>Личный кабинет</h1><a class="btn btn--accent" href="{{ url_for('client.new_request') }}">Новая заявка</a></div>
+<div class="stats">
+  {{ stat(stats.active, 'заявок в работе', url_for('client.requests')) }}
+  {{ stat(stats.done, 'завершено зачислением') }}
+  {{ stat(stats.debt|money ~ ' ₽', 'к оплате', url_for('client.payments')) }}
+</div>
+<section class="panel"><h2>Последние заявки</h2>{% include "client/_table.html" %}</section>
+<section class="panel"><h2>Последние уведомления</h2>
+  {% for n in notes %}<article class="line"><time>{{ n.created_at|dt }}</time>{{ n.body }}</article>
+  {% else %}{{ empty('Уведомлений нет.') }}{% endfor %}
+</section>
+{% endblock %}

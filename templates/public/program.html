@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block crumbs %}{{ crumbs([('public.programs', 'Программы')], p.title) }}{% endblock %}
+{% block body %}
+<div class="two two--wide">
+  <article class="text">
+    <span class="tag">{{ p.category }}</span>
+    <h1>{{ p.title }}</h1>
+    <p class="lead">{{ p.summary }}</p>
+    {% for part in p.description.split('\n') if part %}<p>{{ part }}</p>{% endfor %}
+  </article>
+  <aside class="panel">
+    <dl class="facts">
+      <dt>Объём</dt><dd>{{ p.hours }} академических часов</dd>
+      <dt>Форма</dt><dd>{{ p.form }}</dd>
+      <dt>Стоимость</dt><dd><b>{{ p.price|money }} ₽</b></dd>
+      <dt>Для групп</dt><dd>от 5 человек −10 %, от 10 человек −15 %</dd>
+    </dl>
+    {% if not user or user.role == 'client' %}
+    <a class="btn btn--accent btn--full" href="{{ url_for('client.new_request', program=p.id) }}">Подать заявку</a>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

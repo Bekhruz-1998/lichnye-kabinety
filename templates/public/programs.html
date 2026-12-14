@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs, program_card, empty %}
+{% block title %}Программы{% endblock %}
+{% block crumbs %}{{ crumbs([], 'Программы') }}{% endblock %}
+{% block body %}
+<h1>Программы</h1>
+<form class="filter" method="get">
+  <label class="field"><span>Поиск</span><input type="search" name="q" value="{{ query }}" placeholder="Например, Python"></label>
+  <label class="field"><span>Направление</span>
+    <select name="category"><option value="">Все направления</option>
+      {% for c in categories %}<option value="{{ c.id }}"{% if c.id == category %} selected{% endif %}>{{ c.title }}</option>{% endfor %}
+    </select></label>
+  <button class="btn">Показать</button>
+  {% if query or category %}<a href="{{ url_for('public.programs') }}">Сбросить</a>{% endif %}
+</form>
+{% if programs %}<div class="grid">{% for p in programs %}{{ program_card(p) }}{% endfor %}</div>
+{% else %}{{ empty('По вашему запросу программ нет. Измените условия поиска.') }}{% endif %}
+{% endblock %}

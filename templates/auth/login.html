@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs, field %}
+{% block title %}Вход{% endblock %}
+{% block crumbs %}{{ crumbs([], 'Вход') }}{% endblock %}
+{% block body %}
+<form method="post" class="form panel narrow">
+  <h1>Вход в личный кабинет</h1>
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  {{ field('email', 'Электронная почта', email, 'email') }}
+  {{ field('password', 'Пароль', '', 'password') }}
+  <button class="btn btn--full">Войти</button>
+  <p>Нет кабинета? <a href="{{ url_for('auth.register') }}">Зарегистрируйтесь</a></p>
+</form>
+{% endblock %}

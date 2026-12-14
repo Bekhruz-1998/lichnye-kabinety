@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}{{ title }}{% endblock %}
+{% block crumbs %}{{ crumbs([], title) }}{% endblock %}
+{% block body %}
+<section class="panel center">
+  <p class="big">{{ code }}</p>
+  <h1>{{ title }}</h1>
+  <p>{{ text }}</p>
+  <a class="btn" href="{{ url_for('public.index') }}">На главную</a>
+</section>
+{% endblock %}

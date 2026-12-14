@@ -1,0 +1,79 @@
+{% macro crumbs(items, last) %}
+<a href="{{ url_for('public.index') }}">Главная</a>
+{% for end, text in items %}<a href="{{ url_for(end) }}">{{ text }}</a>{% endfor %}
+<span aria-current="page">{{ last }}</span>
+{% endmacro %}
+
+{% macro badge(code, title) %}<span class="badge badge--{{ code }}">{{ title }}</span>{% endmacro %}
+
+{% macro field(name, label, value='', type='text', required=true, hint='') %}
+<label class="field">
+  <span>{{ label }}{% if not required %} <em>необязательно</em>{% endif %}</span>
+  <input type="{{ type }}" name="{{ name }}" value="{{ value }}"{% if required %} required{% endif %}>
+  {% if hint %}<small>{{ hint }}</small>{% endif %}
+</label>
+{% endmacro %}
+
+{% macro area(name, label, value='', rows=4, required=true) %}
+<label class="field">
+  <span>{{ label }}{% if not required %} <em>необязательно</em>{% endif %}</span>
+  <textarea name="{{ name }}" rows="{{ rows }}"{% if required %} required{% endif %}>{{ value }}</textarea>
+</label>
+{% endmacro %}
+
+{% macro program_card(p) %}
+<article class="card">
+  <span class="tag">{{ p.category }}</span>
+  <h3><a href="{{ url_for('public.program', pid=p.id) }}">{{ p.title }}</a></h3>
+  <p>{{ p.summary }}</p>
+  <p class="card__meta">{{ p.hours }} ч · {{ p.form }} · <b>{{ p.price|money }} ₽</b></p>
+</article>
+{% endmacro %}
+
+{% macro stat(value, title, link='') %}
+<div class="stat"><b>{{ value }}</b><span>{% if link %}<a href="{{ link }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</span></div>
+{% endmacro %}
+
+{% macro empty(text) %}<p class="empty">{{ text }}</p>{% endmacro %}
+
+{% macro chat(messages, action, csrf, closed=false) %}
+<section class="panel" id="chat">
+  <h2>Переписка</h2>
+  {% for m in messages %}
+  <div class="msg{% if m.role != 'client' %} msg--staff{% endif %}">
+    <div class="msg__head"><b>{{ m.full_name }}</b> <time>{{ m.created_at|dt }}</time></div>
+    <p>{{ m.body }}</p>
+  </div>
+  {% else %}{{ empty('Сообщений пока нет.') }}{% endfor %}
+  {% if not closed %}
+  <form method="post" action="{{ action }}" class="form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field"><span>Новое сообщение</span><textarea name="body" rows="3" maxlength="2000" required></textarea></label>
+    <button class="btn">Отправить</button>
+  </form>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% macro history(items) %}
+<section class="panel">
+  <h2>История заявки</h2>
+  <ol class="steps">
+    {% for h in items %}
+    <li><b>{{ h.title }}</b> <time>{{ h.created_at|dt }}</time><br><small>{{ h.full_name }}{% if h.note %}. {{ h.note }}{% endif %}</small></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endmacro %}
+
+{% macro file_list(files) %}
+{% if files %}
+<div class="scroll"><table>
+  <thead><tr><th>Файл</th><th>Вид</th><th>Добавил</th><th>Дата</th></tr></thead>
+  <tbody>{% for f in files %}
+  <tr><td><a href="{{ url_for('client.download', fid=f.id) }}">{{ f.file_name }}</a> <small>{{ (f.size / 1024)|round(1) }} КБ</small></td>
+  <td>{{ f.kind }}</td><td>{{ f.full_name }}</td><td>{{ f.created_at|dt(false) }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}{{ empty('Файлов пока нет.') }}{% endif %}
+{% endmacro %}

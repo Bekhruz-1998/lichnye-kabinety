@@ -1,0 +1,13 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, field, area %}
+{% block title %}Вопросы и ответы{% endblock %}
+{% block crumbs %}{{ crumbs([('admin.dashboard', 'Панель администратора')], 'Вопросы и ответы') }}{% endblock %}
+{% block content %}
+<h1>Вопросы и ответы</h1>
+<form method="post" class="form panel"><h2>Добавить вопрос</h2>
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  {{ field('question', 'Вопрос', '') }}{{ area('answer', 'Ответ', '', 3) }}<button class="btn">Добавить</button>
+</form>
+{% for f in items %}<article class="panel"><h2>{{ f.question }}</h2><p>{{ f.answer }}</p>
+  <form method="post" data-confirm="Удалить вопрос?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="link" name="delete" value="{{ f.id }}">Удалить</button></form></article>{% endfor %}
+{% endblock %}

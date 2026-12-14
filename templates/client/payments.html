@@ -1,0 +1,18 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, empty %}
+{% block title %}Счета и оплата{% endblock %}
+{% block crumbs %}{{ crumbs([('client.dashboard', 'Личный кабинет')], 'Счета и оплата') }}{% endblock %}
+{% block content %}
+<h1>Счета и оплата</h1>
+<section class="panel">
+{% if invoices %}<div class="scroll"><table>
+  <thead><tr><th>Счёт</th><th>Программа</th><th class="num">Сумма, ₽</th><th>Выставлен</th><th>Состояние</th><th>Файл</th></tr></thead>
+  <tbody>{% for i in invoices %}<tr>
+    <td><a href="{{ url_for('client.view_request', rid=i.request_id) }}">{{ i.number }}</a></td><td>{{ i.program }}</td>
+    <td class="num">{{ i.amount|money }}</td><td>{{ i.created_at|dt(false) }}</td>
+    <td>{% if i.is_paid %}<span class="badge badge--enrolled">Оплачен</span>{% elif i.closed_at %}<span class="badge badge--cancelled">Закрыт</span>{% else %}<span class="badge badge--payment">Ожидает оплаты</span>{% endif %}</td>
+    <td><a href="{{ url_for('client.invoice', rid=i.request_id) }}">Скачать .docx</a></td></tr>{% endfor %}</tbody>
+</table></div>{% else %}{{ empty('Счетов пока нет.') }}{% endif %}
+<p><small>После оплаты приложите чек к заявке: так менеджер подтвердит платёж быстрее.</small></p>
+</section>
+{% endblock %}

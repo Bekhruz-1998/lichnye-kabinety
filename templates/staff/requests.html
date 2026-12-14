@@ -1,0 +1,17 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs %}
+{% block title %}Заявки{% endblock %}
+{% block crumbs %}{{ crumbs([(home_for(user.role), 'Кабинет')], 'Заявки') }}{% endblock %}
+{% block content %}
+<h1>Заявки <small>{{ count }}</small></h1>
+<form class="filter" method="get">
+  <label class="field"><span>Поиск</span><input type="search" name="q" value="{{ chosen.q }}" placeholder="Номер, клиент или программа"></label>
+  <label class="field"><span>Статус</span><select name="status"><option value="">Все</option>
+    {% for s in statuses %}<option value="{{ s.code }}"{% if s.code == chosen.status %} selected{% endif %}>{{ s.title }}</option>{% endfor %}</select></label>
+  <label class="check"><input type="checkbox" name="mine" value="1"{% if chosen.mine %} checked{% endif %}> Только мои</label>
+  <button class="btn">Показать</button>
+</form>
+<section class="panel">{% include "staff/_table.html" %}</section>
+{% if pages > 1 %}<nav class="pages" aria-label="Страницы">{% for n in range(1, pages + 1) %}
+  <a href="{{ url_for('staff.requests', page=n, **chosen) }}"{% if n == page %} aria-current="page"{% endif %}>{{ n }}</a>{% endfor %}</nav>{% endif %}
+{% endblock %}

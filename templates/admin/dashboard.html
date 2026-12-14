@@ -1,0 +1,14 @@
+{% extends "cabinet.html" %}
+{% from "macros.html" import crumbs, stat %}
+{% block title %}Панель администратора{% endblock %}
+{% block crumbs %}{{ crumbs([], 'Панель администратора') }}{% endblock %}
+{% block content %}
+<h1>Панель администратора</h1>
+<div class="stats">
+  {{ stat(stats.users, 'пользователей', url_for('admin.users')) }}
+  {{ stat(stats.requests, 'заявок всего', url_for('staff.requests')) }}
+  {{ stat(stats.programs, 'программ на сайте', url_for('admin.programs')) }}
+  {{ stat(stats.paid|money ~ ' ₽', 'оплачено') }}
+</div>
+<section class="panel"><div class="head"><h2>Последние действия</h2><a href="{{ url_for('admin.log') }}">Весь журнал</a></div>{% include "admin/_log.html" %}</section>
+{% endblock %}

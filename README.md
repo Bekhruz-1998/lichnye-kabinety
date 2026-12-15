@@ -1,7 +1,7 @@
 # Личные кабинеты клиентов и сотрудников
 
 Выпускная квалификационная работа. Автор: Михтоджев Бехруз Бахромович.
-Адрес сайта: указать после размещения на хостинге.
+Адрес сайта: https://bekhruz1998.pythonanywhere.com
 
 Технологии: Python 3.11+, Flask 3.1.3, python-docx 1.2.0, openpyxl 3.1.5, SQLite 3, HTML, CSS, JavaScript. CMS и готовые модули сайта не используются.
 
@@ -41,10 +41,10 @@ python -m unittest tests.test_app
 
 ## Размещение на PythonAnywhere (бесплатный тариф)
 
-1. Создать веб-приложение Flask, загрузить папку проекта.
-2. В консоли: `pip install --user -r requirements.txt`, затем `python seed.py`.
-3. В файле WSGI указать: `from wsgi import application`, предварительно добавив путь к папке в `sys.path`.
-4. Для каталога `/static/` задать путь `project/static`, включить Force HTTPS и нажать Reload.
+1. В консоли Bash: `git clone https://github.com/Bekhruz-1998/lichnye-kabinety.git`, `python3.12 -m venv ~/venv`, `~/venv/bin/pip install -r ~/lichnye-kabinety/requirements.txt`.
+2. На вкладке Web создать приложение: Manual configuration, Python 3.12, в поле Virtualenv указать путь к `venv`.
+3. В файле WSGI добавить папку проекта в `sys.path` и указать `from wsgi import application`.
+4. Включить Force HTTPS и нажать Reload. Раз в месяц продлевать сайт кнопкой на вкладке Web.
 
 ## Состав
 
